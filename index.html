@@ -1,1 +1,104 @@
-<H1>Dummy html</h1>
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Strep throat screening | Modified Centor (McIsaac) score</title>
+<link rel="stylesheet" href="../common-calc-files/v1/shared.css">
+<link rel="stylesheet" href="./calculator.css">
+<script defer src="../common-calc-files/v1/navigation.js?v=strep-score"></script>
+</head>
+<body>
+<div class="calculator-shell">
+<nav class="calculator-menu card" aria-labelledby="calculator-menu-title"><h2 id="calculator-menu-title">Calculators</h2><ul>
+<li><a href="../adult-adhd-screen/">Adult ADHD screening</a></li>
+<li><a href="../bmi/">Body mass index</a></li>
+<li><a href="../framingham/">Framingham risk</a></li>
+<li><a href="../HbA1c-interpretation/">HbA1c interpretation</a></li>
+<li><a href="../eds/">hEDS criteria</a></li>
+<li><a href="../kfre/">Kidney failure risk</a></li>
+<li><a href="../peds-pain-meds/">Pediatric pain and fever medication doses</a></li>
+<li><a href="../preg-calc/">Pregnancy dating</a></li>
+<li><a href="../pots/">Serial blood pressure and heart rate tabulation.</a></li>
+<li><a href="../strep-score/" aria-current="page">Strep throat screening</a></li>
+</ul></nav>
+<main>
+<header><h1>Strep throat screening</h1><p>Modified Centor (McIsaac) score · Group A streptococcal pharyngitis</p></header>
+<noscript><p>Enable JavaScript to calculate scores locally.</p></noscript>
+<div class="layout">
+<form id="form" class="card" autocomplete="off">
+<h2>Clinical findings</h2>
+<p class="hint">For patients aged 3 years or older with acute sore throat. Answer all five criteria.</p>
+<label for="age">Age</label>
+<select id="age" required>
+<option value="">Select age</option>
+<option value="under3">Under 3 years (not applicable)</option>
+<option value="1">3–14 years (+1)</option>
+<option value="0">15–44 years (0)</option>
+<option value="-1">45 years or older (−1)</option>
+</select>
+<fieldset class="criterion"><legend>Fever >38 °C</legend><div class="choices">
+<label><input type="radio" name="fever" value="1" required><span>Yes (+1)</span></label>
+<label><input type="radio" name="fever" value="0" required><span>No (0)</span></label>
+</div></fieldset>
+<fieldset class="criterion"><legend>Cough</legend><div class="choices">
+<label><input type="radio" name="cough" value="0" required><span>Yes (0)</span></label>
+<label><input type="radio" name="cough" value="1" required><span>No (+1)</span></label>
+</div></fieldset>
+<fieldset class="criterion"><legend>Tender anterior cervical lymph nodes</legend><div class="choices">
+<label><input type="radio" name="nodes" value="1" required><span>Yes (+1)</span></label>
+<label><input type="radio" name="nodes" value="0" required><span>No (0)</span></label>
+</div></fieldset>
+<fieldset class="criterion"><legend>Tonsillar swelling or exudate</legend><div class="choices">
+<label><input type="radio" name="tonsils" value="1" required><span>Yes (+1)</span></label>
+<label><input type="radio" name="tonsils" value="0" required><span>No (0)</span></label>
+</div></fieldset>
+<div class="actions"><button type="reset">Clear</button></div>
+<p class="hint">Results update as soon as all required fields have valid answers.</p>
+</form>
+<section class="card" aria-labelledby="result-title">
+<div class="results-heading">
+<h2 id="result-title">Results</h2>
+<button type="button" id="copy-all" disabled>Copy all</button>
+<button type="button" id="copy-text" disabled>Text only</button>
+<button type="button" id="copy-short" disabled>Short</button>
+<button type="button" id="download-word" disabled>Download Word</button>
+</div>
+<p id="copy-status" class="hint" role="status"></p>
+<p id="progress" aria-live="polite" class="hint">Complete all five criteria to calculate.</p>
+<div id="results" hidden>
+<div aria-live="polite">
+<dl class="score-summary"><dt>Modified Centor (McIsaac) score</dt><dd id="score"></dd><dt>Score-specific likelihood ratio</dt><dd id="lr"></dd><dt>Observed GAS positivity in validation cohort</dt><dd id="observed"></dd></dl>
+<p id="interpretation"></p>
+</div>
+<h3>Estimated probability of GAS positivity</h3>
+<table aria-describedby="risk-note"><thead><tr><th scope="col">Assumed prevalence</th><th scope="col">Estimated probability</th></tr></thead><tbody id="risk-rows"></tbody></table>
+<label for="custom-prevalence">Optional custom prevalence (%)</label>
+<input id="custom-prevalence" type="number" min="0.1" max="99.9" step="0.1" placeholder="e.g. 18">
+<p class="hint" id="custom-result" aria-live="polite"></p>
+<p class="hint" id="risk-note">Prevalence means the proportion testing positive among comparable patients with acute sore throat before applying age or clinical criteria, not population-wide prevalence. Age is already part of the score; do not use an age-adjusted prior again. These estimates assume similar score performance across settings and are not independently validated at each prevalence.</p>
+</div>
+</section>
+</div>
+<section class="card guidance" aria-labelledby="guidance-title">
+<h2 id="guidance-title">Clinical considerations</h2>
+<ul>
+<li>The score helps determine who may benefit from microbiological testing; it does not establish an indication for antibiotics by itself. Consider exposure, local epidemiology, acute rheumatic fever risk and clinical judgement.</li>
+<li>Clear viral features usually make testing unnecessary. A positive result may reflect carriage rather than acute infection.</li>
+<li>The score is not intended for children younger than 3 years or to rule out serious alternative diagnoses. Suspected airway compromise, deep neck infection or invasive infection requires urgent assessment.</li>
+</ul>
+<p class="hint">See <a href="https://cps.ca/en/documents/position/group-a-streptococcal" target="_blank" rel="noreferrer">Canadian Paediatric Society</a>, <a href="https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2" target="_blank" rel="noreferrer">IDSA (2025)</a> and <a href="https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html" target="_blank" rel="noreferrer">CDC clinical guidance</a> for testing and management, including pediatric follow-up of negative rapid antigen tests.</p>
+<details><summary>Evidence and calculation method</summary>
+<p>Scoring follows the <a href="https://www.merckmanuals.com/professional/multimedia/clinical-calculator/centor-strep-pharyngitis-criteria-with-mcisaac-modification" target="_blank" rel="noreferrer">Merck Manual modified Centor criteria</a>. Risk estimates use <a href="https://doi.org/10.1001/archinternmed.2012.950" target="_blank" rel="noreferrer">Fine, Nizet &amp; Mandl (2012)</a>, Table 4: 56,013 positive tests among 206,870 symptomatic patients (27.1%). Exact score strata from −1 to 5 were reconstructed by summing age-by-finding counts; the study's separately published Table 3 combines endpoint scores. Table 4 is used consistently here.</p>
+<p>LR(score) = (number positive with score / total positive) ÷ (number negative with score / total negative). Estimated probability = prevalence × LR ÷ (1 − prevalence + prevalence × LR), using prevalence as a proportion. The study used microbiological positivity, not proof of symptomatic infection in every positive patient.</p>
+</details>
+</section>
+<footer>
+<p>Calculations occur locally in this browser. No entries are saved or transmitted by the tool. Use clinical judgement and local protocols. Use at your own risk; this calculator is not a substitute for medical expertise.</p>
+<p class="last-updated">Last updated <time datetime="2026-12-18T16:19:32.679Z">Dec 18, 2026, 10:19 CST</time></p>
+</footer>
+</main></div>
+<script defer src="../common-calc-files/v1/export.js"></script>
+<script defer src="./calculator.js"></script>
+</body></html>
